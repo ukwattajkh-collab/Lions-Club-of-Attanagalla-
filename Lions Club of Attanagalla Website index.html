@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lions Club of Attanagalla | District 306 D5, Sri Lanka</title>
+  <meta
+    name="description"
+    content="Official community service website for the Lions Club of Attanagalla, District 306 D5, Sri Lanka. Serving Attanagalla through sight preservation, youth education, health camps, and humanitarian relief."
+  />
+  <!-- Inter font with fast system font fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Tailwind CSS for responsive layout -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Lions Club of Attanagalla brand palette and Inter font stack
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royal: '#00338D',
+            navy: '#001E54',
+            lionsgold: '#EBB700',
+            lionsgoldDark: '#C99B00',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Smooth scrolling and clean low-cost surfaces */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Cheap opacity/transform drawer transition without expensive backdrop-filter blur */
+    #googleGuideDrawer {
+      opacity: 0;
+      transition: opacity 0.16s ease-out;
+      will-change: opacity;
+    }
+
+    #googleGuideDrawer.is-open {
+      opacity: 1;
+    }
+
+    #googleGuidePanel {
+      transform: translateX(100%);
+      transition: transform 0.2s ease-out;
+      will-change: transform;
+    }
+
+    #googleGuideDrawer.is-open #googleGuidePanel {
+      transform: translateX(0);
+    }
+
+    /* Lightweight edit highlight using background and border-radius without layout thrashing */
+    body.is-editing [data-editable] {
+      border-radius: 6px;
+      background-color: rgba(235, 183, 0, 0.12);
+      box-shadow: inset 0 0 0 1.5px #EBB700;
+      cursor: text;
+      transition: background-color 0.12s ease;
+    }
+
+    body.is-editing [data-editable]:focus {
+      background-color: rgba(235, 183, 0, 0.2);
+      box-shadow: inset 0 0 0 2px #00338D;
+      outline: none;
+    }
+
+    /* Lightweight button press feedback on transform/opacity */
+    .press-btn {
+      transition: transform 0.1s ease, opacity 0.12s ease, background-color 0.12s ease;
+    }
+
+    .press-btn:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+  <!-- Inline SVG Medallion Fallback (#lions-emblem-symbol) for offline or blocked image loads -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+    <symbol id="lions-emblem-symbol" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="55" fill="#001E54" stroke="#EBB700" stroke-width="5" />
+      <circle
+        cx="60"
+        cy="60"
+        r="46"
+        fill="none"
+        stroke="#EBB700"
+        stroke-width="1.75"
+        stroke-dasharray="4 3"
+      />
+      <!-- Twin lion profile motifs -->
+      <path
+        d="M36 44c-5 0-9 4-9 9 0 4 2 7 5 9l-3 15h8l2-9h6v9h8V56c4-2 6-6 6-11 0-6-5-11-11-11h-4zm48 0c5 0 9 4 9 9 0 4-2 7-5 9l3 15h-8l-2-9h-6v9h-8V56c-4-2-6-6-6-11 0-6 5-11 11-11h4z"
+        fill="#EBB700"
+      />
+      <!-- Central L emblem accent -->
+      <path d="M54 38h7v26h14v7H54V38z" fill="#FFFFFF" />
+      <text
+        x="60"
+        y="95"
+        text-anchor="middle"
+        fill="#EBB700"
+        font-size="10"
+        font-weight="700"
+        letter-spacing="1.5"
+      >
+        LIONS
+      </text>
+    </symbol>
+  </svg>
+
+  <!-- Top Utility Bar: Inline Editing, Logo Controls & HTML Export -->
+  <div class="bg-navy text-white border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2">
+        <span
+          id="editStatusDot"
+          class="inline-block w-2.5 h-2.5 rounded-full bg-slate-400"
+          aria-hidden="true"
+        ></span>
+        <span id="editStatusText" class="text-slate-200 font-medium">
+          Viewing Mode &mdash; Tap &ldquo;Edit Page&rdquo; to customize
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="toggleEditBtn"
+          type="button"
+          class="press-btn px-3 py-1.5 rounded-lg bg-lionsgold text-navy font-semibold hover:bg-lionsgoldDark cursor-pointer"
+        >
+          Edit Page
+        </button>
+
+        <button
+          id="uploadLogoBtn"
+          type="button"
+          class="press-btn hidden px-3 py-1.5 rounded-lg bg-white/10 text-white font-medium border border-white/20 hover:bg-white/20 cursor-pointer"
+        >
+          Upload Custom Logo
+        </button>
+
+        <button
+          id="resetLogoBtn"
+          type="button"
+          class="press-btn hidden px-3 py-1.5 rounded-lg bg-white/10 text-lionsgold font-medium border border-white/20 hover:bg-white/20 cursor-pointer"
+        >
+          Reset Emblem
+        </button>
+
+        <button
+          id="resetAllBtn"
+          type="button"
+          class="press-btn px-3 py-1.5 rounded-lg bg-white/10 text-slate-200 font-medium border border-white/15 hover:bg-white/20 cursor-pointer"
+        >
+          Reset
+        </button>
+
+        <button
+          id="exportHtmlBtn"
+          type="button"
+          class="press-btn px-3 py-1.5 rounded-lg bg-royal text-white font-semibold border border-lionsgold/60 hover:bg-blue-800 cursor-pointer"
+        >
+          Export HTML
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden File Input for Custom Logo Upload -->
+  <input
+    id="logoFileInput"
+    type="file"
+    accept="image/*"
+    class="hidden"
+    aria-label="Upload custom club logo"
+  />
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-3 min-w-0">
+        <!-- Header Logo Container -->
+        <div class="w-11 h-11 rounded-full bg-navy border-2 border-lionsgold flex items-center justify-center overflow-hidden shrink-0">
+          <img
+            data-logo-img
+            src="https://upload.wikimedia.org/wikipedia/en/2/26/Lions_Clubs_International_logo.svg"
+            alt="Lions Clubs International Emblem"
+            class="w-full h-full object-contain p-1"
+          />
+          <svg data-logo-fallback class="hidden w-full h-full" aria-hidden="true">
+            <use href="#lions-emblem-symbol"></use>
+          </svg>
+        </div>
+
+        <div class="min-w-0">
+          <p data-editable="header-club-name" class="text-sm sm:text-base font-bold text-navy truncate">
+            Lions Club of Attanagalla
+          </p>
+          <p data-editable="header-district" class="text-xs text-royal font-semibold truncate">
+            District 306 D5 &bull; Sri Lanka
+          </p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-4">
+        <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-700">
+          <a href="#mission" class="hover:text-royal">Mission</a>
+          <a href="#projects" class="hover:text-royal">Projects</a>
+          <a href="#events" class="hover:text-royal">Events</a>
+          <a href="#contact" class="hover:text-royal">Contact</a>
+        </nav>
+
+        <button
+          id="openGoogleGuideBtn"
+          type="button"
+          class="press-btn px-3 py-1.5 rounded-lg bg-slate-100 text-navy text-xs sm:text-sm font-semibold border border-slate-300 hover:bg-lionsgold/20 cursor-pointer"
+        >
+          How to Put on Google
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-Over Drawer: How to Put on Google -->
+  <div
+    id="googleGuideDrawer"
+    class="hidden fixed inset-0 z-50 bg-navy/75 flex justify-end"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="googleGuideTitle"
+  >
+    <div
+      id="googleGuidePanel"
+      class="w-full max-w-md bg-white text-slate-900 h-full overflow-y-auto border-l-4 border-lionsgold flex flex-col justify-between"
+    >
+      <div class="p-5 sm:p-6 space-y-4">
+        <div class="flex items-start justify-between gap-3 border-b border-slate-200 pb-3.5">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-royal">
+              Mobile Publishing Guide
+            </p>
+            <h2 id="googleGuideTitle" class="text-xl font-extrabold text-navy mt-0.5">
+              How to Put on Google
+            </h2>
+          </div>
+          <button
+            id="closeGoogleGuideBtn"
+            type="button"
+            aria-label="Close How to Put on Google drawer"
+            class="press-btn px-3 py-1.5 rounded-lg bg-slate-100 text-navy font-bold text-xs sm:text-sm hover:bg-slate-200 cursor-pointer"
+          >
+            Close
+          </button>
+        </div>
+
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Follow these steps on your phone to publish your exported HTML file and submit it to
+          Google Search:
+        </p>
+
+        <ol class="space-y-3 text-sm">
+          <li class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-1">
+            <p class="font-bold text-navy">1. Export &amp; Name as index.html</p>
+            <p class="text-slate-600 leading-relaxed">
+              Tap <strong>Export HTML</strong> in the top bar to download
+              <code class="text-xs bg-white px-1.5 py-0.5 rounded border">lions-club-attanagalla.html</code>,
+              then open your phone&rsquo;s <strong>Files</strong> app &rarr; <strong>Downloads</strong> and
+              rename it to <code class="text-xs bg-white px-1.5 py-0.5 rounded border">index.html</code>.
+            </p>
+          </li>
+
+          <li class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-1">
+            <p class="font-bold text-navy">2. Upload to GitHub Pages</p>
+            <p class="text-slate-600 leading-relaxed">
+              In Chrome, open <strong>github.com</strong>, create a public repository, tap
+              <strong>Add file &rarr; Upload files</strong>, select
+              <code class="text-xs bg-white px-1.5 py-0.5 rounded border">index.html</code>, tap
+              <strong>Commit changes</strong>, and enable <strong>Settings &rarr; Pages</strong> from
+              <code class="text-xs bg-white px-1.5 py-0.5 rounded border">main</code> to get your live
+              <code class="text-xs bg-white px-1.5 py-0.5 rounded border">https://</code> link.
+            </p>
+          </li>
+
+          <li class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-1">
+            <p class="font-bold text-navy">3. Request Indexing in Google Search Console</p>
+            <p class="text-slate-600 leading-relaxed">
+              Go to <strong>search.google.com/search-console</strong>, add your live URL as a
+              <strong>URL prefix</strong> property, verify ownership, paste your live URL into the
+              inspection bar, and tap <strong>Request Indexing</strong>.
+            </p>
+          </li>
+        </ol>
+
+        <div class="rounded-xl bg-royal/5 border border-royal/20 p-3.5 text-xs text-slate-700 space-y-1">
+          <p class="font-bold text-navy">Updating After Future Edits:</p>
+          <p>
+            Upload the new <code class="bg-white px-1 rounded">index.html</code> to GitHub, wait a
+            couple of minutes, and tap <strong>Request Indexing</strong> again in Search Console.
+          </p>
+        </div>
+      </div>
+
+      <div class="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
+        <a
+          href="https://search.google.com/search-console"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2 rounded-lg bg-royal text-white text-xs sm:text-sm font-bold hover:bg-navy"
+        >
+          Open Search Console
+        </a>
+        <button
+          id="doneGoogleGuideBtn"
+          type="button"
+          class="press-btn px-4 py-2 rounded-lg bg-lionsgold text-navy text-xs sm:text-sm font-bold hover:bg-lionsgoldDark cursor-pointer"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Page Content -->
+  <main id="top" class="flex-1">
+    <!-- Hero Section -->
+    <section class="bg-royal text-white border-b-4 border-lionsgold">
+      <div class="max-w-6xl mx-auto px-4 py-11 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-4 sm:space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy text-lionsgold text-xs sm:text-sm font-semibold border border-lionsgold/40">
+            <span data-editable="hero-badge">Lions Clubs International &bull; District 306 D5</span>
+          </div>
+
+          <h1
+            data-editable="hero-title"
+            class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white"
+          >
+            Serving Attanagalla With Purpose, Compassion &amp; Care.
+          </h1>
+
+          <p
+            data-editable="hero-subtitle"
+            class="text-base sm:text-lg text-blue-100 max-w-2xl leading-relaxed"
+          >
+            Volunteers of the Lions Club of Attanagalla in Sri Lanka working together for sight
+            preservation, youth education, health camps, and community relief.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="#contact"
+              class="press-btn px-5 py-3 rounded-xl bg-lionsgold text-navy font-bold text-sm sm:text-base hover:bg-lionsgoldDark"
+            >
+              <span data-editable="cta-primary">Send a Message on WhatsApp</span>
+            </a>
+            <a
+              href="#projects"
+              class="press-btn px-5 py-3 rounded-xl bg-navy text-white font-semibold text-sm sm:text-base border border-white/20 hover:bg-slate-900"
+            >
+              <span data-editable="cta-secondary">Explore Our Projects</span>
+            </a>
+            <button
+              id="heroGoogleGuideBtn"
+              type="button"
+              class="press-btn px-4 py-3 rounded-xl bg-white/10 text-lionsgold font-semibold text-sm sm:text-base border border-lionsgold/40 hover:bg-white/20 cursor-pointer"
+            >
+              How to Put on Google
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Emblem Card -->
+        <div class="lg:col-span-4 flex justify-center">
+          <div class="w-full max-w-xs bg-navy rounded-2xl p-6 border border-lionsgold/40 text-center space-y-4">
+            <div class="w-28 h-28 mx-auto rounded-full bg-white p-2.5 border-4 border-lionsgold flex items-center justify-center overflow-hidden">
+              <img
+                data-logo-img
+                src="https://upload.wikimedia.org/wikipedia/en/2/26/Lions_Clubs_International_logo.svg"
+                alt="Lions Clubs International Logo"
+                class="w-full h-full object-contain"
+              />
+              <svg data-logo-fallback class="hidden w-full h-full" aria-hidden="true">
+                <use href="#lions-emblem-symbol"></use>
+              </svg>
+            </div>
+
+            <div>
+              <p data-editable="emblem-card-title" class="font-bold text-white text-base">
+                We Serve
+              </p>
+              <p data-editable="emblem-card-sub" class="text-xs sm:text-sm text-lionsgold mt-0.5">
+                Attanagalla &bull; Gampaha District
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/10 text-left">
+              <div class="bg-royal/60 rounded-xl p-3">
+                <p data-editable="stat-district-label" class="text-[11px] uppercase tracking-wider text-blue-200">
+                  District
+                </p>
+                <p data-editable="stat-district-value" class="text-sm font-bold text-lionsgold mt-0.5">
+                  306 D5
+                </p>
+              </div>
+              <div class="bg-royal/60 rounded-xl p-3">
+                <p data-editable="stat-phone-label" class="text-[11px] uppercase tracking-wider text-blue-200">
+                  Club Line
+                </p>
+                <p data-editable="stat-phone-value" class="text-sm font-bold text-white mt-0.5">
+                  0772155801
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section id="mission" class="py-12 sm:py-16 bg-white border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 space-y-8">
+        <div class="max-w-2xl space-y-2">
+          <p class="text-xs font-bold uppercase tracking-wider text-royal">
+            <span data-editable="mission-eyebrow">Our Mission</span>
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy">
+            <span data-editable="mission-heading">Practical Community Service Across Attanagalla</span>
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <span data-editable="mission-desc">
+              Our members organize local initiatives supporting vision care, student education,
+              health awareness, and household assistance across Attanagalla.
+            </span>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 space-y-2">
+            <span class="inline-block px-2.5 py-1 rounded-md bg-royal text-white text-xs font-bold">
+              <span data-editable="pillar-1-tag">Sight &amp; Health</span>
+            </span>
+            <h3 class="text-lg font-bold text-navy pt-1">
+              <span data-editable="pillar-1-title">Preventive Eye &amp; Medical Camps</span>
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              <span data-editable="pillar-1-desc">
+                Vision screenings, spectacles assistance, and basic health checkups for families and
+                senior citizens in Attanagalla.
+              </span>
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 space-y-2">
+            <span class="inline-block px-2.5 py-1 rounded-md bg-navy text-lionsgold text-xs font-bold">
+              <span data-editable="pillar-2-tag">Youth &amp; Schools</span>
+            </span>
+            <h3 class="text-lg font-bold text-navy pt-1">
+              <span data-editable="pillar-2-title">Classroom &amp; Student Support</span>
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              <span data-editable="pillar-2-desc">
+                School supplies, study materials, and learning encouragement for local students.
+              </span>
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 space-y-2">
+            <span class="inline-block px-2.5 py-1 rounded-md bg-lionsgold text-navy text-xs font-bold">
+              <span data-editable="pillar-3-tag">Community Care</span>
+            </span>
+            <h3 class="text-lg font-bold text-navy pt-1">
+              <span data-editable="pillar-3-title">Relief &amp; Neighborhood Drives</span>
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              <span data-editable="pillar-3-desc">
+                Essential household packs and timely support for families facing hardship.
+              </span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Showcase -->
+    <section id="projects" class="py-12 sm:py-16 bg-slate-50 border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div class="space-y-1.5">
+            <p class="text-xs font-bold uppercase tracking-wider text-royal">
+              <span data-editable="projects-eyebrow">Service Projects</span>
+            </p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy">
+              <span data-editable="projects-heading">Recent &amp; Ongoing Initiatives</span>
+            </h2>
+          </div>
+          <p class="text-sm text-slate-600">
+            <span data-editable="projects-note">Tap &ldquo;Edit Page&rdquo; above to edit any card.</span>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="rounded-2xl bg-white border border-slate-200 overflow-hidden flex flex-col">
+            <div class="h-2 bg-royal"></div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <span class="text-xs font-semibold text-royal">
+                  <span data-editable="proj-1-cat">Vision Care</span>
+                </span>
+                <h3 class="text-lg font-bold text-navy">
+                  <span data-editable="proj-1-title">Attanagalla Sight &amp; Spectacles Drive</span>
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  <span data-editable="proj-1-desc">
+                    Eye screenings and prescription glasses support for elders and community members.
+                  </span>
+                </p>
+              </div>
+              <div class="pt-3 border-t border-slate-100 text-xs font-semibold text-navy">
+                <span data-editable="proj-1-status">Status: Active Local Program</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="rounded-2xl bg-white border border-slate-200 overflow-hidden flex flex-col">
+            <div class="h-2 bg-lionsgold"></div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <span class="text-xs font-semibold text-royal">
+                  <span data-editable="proj-2-cat">Youth &amp; Education</span>
+                </span>
+                <h3 class="text-lg font-bold text-navy">
+                  <span data-editable="proj-2-title">School Pack &amp; Scholarship Aid</span>
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  <span data-editable="proj-2-desc">
+                    Exercise books and school supplies coordinated with local schools for students.
+                  </span>
+                </p>
+              </div>
+              <div class="pt-3 border-t border-slate-100 text-xs font-semibold text-navy">
+                <span data-editable="proj-2-status">Status: Termly Distribution</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="rounded-2xl bg-white border border-slate-200 overflow-hidden flex flex-col">
+            <div class="h-2 bg-navy"></div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <span class="text-xs font-semibold text-royal">
+                  <span data-editable="proj-3-cat">Wellness &amp; Relief</span>
+                </span>
+                <h3 class="text-lg font-bold text-navy">
+                  <span data-editable="proj-3-title">Health Screening &amp; Family Aid</span>
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  <span data-editable="proj-3-desc">
+                    Preventive wellness checks and essential relief packs for households in need.
+                  </span>
+                </p>
+              </div>
+              <div class="pt-3 border-t border-slate-100 text-xs font-semibold text-navy">
+                <span data-editable="proj-3-status">Status: Open for Volunteers</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Events Showcase -->
+    <section id="events" class="py-12 sm:py-16 bg-white border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 space-y-8">
+        <div class="space-y-1.5">
+          <p class="text-xs font-bold uppercase tracking-wider text-royal">
+            <span data-editable="events-eyebrow">Upcoming Events &amp; Meetings</span>
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy">
+            <span data-editable="events-heading">Join Us at Our Next Gathering</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 flex flex-col sm:flex-row gap-4 items-start">
+            <div class="rounded-xl bg-navy text-white px-4 py-3 text-center shrink-0 border-b-4 border-lionsgold">
+              <p data-editable="event-1-month" class="text-xs font-bold uppercase text-lionsgold">
+                Monthly
+              </p>
+              <p data-editable="event-1-day" class="text-lg font-extrabold">
+                General
+              </p>
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-base sm:text-lg font-bold text-navy">
+                <span data-editable="event-1-title">Club Fellowship &amp; Service Meeting</span>
+              </h3>
+              <p class="text-xs font-semibold text-royal">
+                <span data-editable="event-1-meta">Attanagalla &bull; Members &amp; Guests</span>
+              </p>
+              <p class="text-sm text-slate-600 leading-relaxed pt-1">
+                <span data-editable="event-1-desc">
+                  Planning upcoming community projects, district service goals, and volunteer activities.
+                </span>
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 flex flex-col sm:flex-row gap-4 items-start">
+            <div class="rounded-xl bg-royal text-white px-4 py-3 text-center shrink-0 border-b-4 border-lionsgold">
+              <p data-editable="event-2-month" class="text-xs font-bold uppercase text-lionsgold">
+                Outreach
+              </p>
+              <p data-editable="event-2-day" class="text-lg font-extrabold">
+                Service Day
+              </p>
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-base sm:text-lg font-bold text-navy">
+                <span data-editable="event-2-title">Community Health &amp; Student Camp</span>
+              </h3>
+              <p class="text-xs font-semibold text-royal">
+                <span data-editable="event-2-meta">Attanagalla Division &bull; Local Partners</span>
+              </p>
+              <p class="text-sm text-slate-600 leading-relaxed pt-1">
+                <span data-editable="event-2-desc">
+                  Direct outreach supporting local families, students, and community wellness.
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section with WhatsApp Integration (0772155801 -> 94772155801) -->
+    <section id="contact" class="py-12 sm:py-16 bg-slate-50">
+      <div class="max-w-5xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-royal">
+            <span data-editable="contact-eyebrow">Get In Touch</span>
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy">
+            <span data-editable="contact-heading">Message Lions Club of Attanagalla</span>
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <span data-editable="contact-desc">
+              Submit the form to prepare your message and open WhatsApp directly with our club line.
+            </span>
+          </p>
+
+          <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-3 text-sm">
+            <div>
+              <p class="text-xs font-semibold uppercase text-slate-400">Club</p>
+              <p data-editable="contact-club-label" class="font-bold text-navy">
+                Lions Club of Attanagalla (District 306 D5)
+              </p>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase text-slate-400">WhatsApp / Phone</p>
+              <p data-editable="contact-phone-display" class="font-bold text-royal">
+                0772155801
+              </p>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase text-slate-400">Location</p>
+              <p data-editable="contact-location-display" class="font-medium text-slate-700">
+                Attanagalla, Sri Lanka
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 rounded-2xl bg-white border border-slate-200 p-6 sm:p-8">
+          <form id="whatsappContactForm" class="space-y-4" novalidate>
+            <div>
+              <label for="visitorName" class="block text-sm font-semibold text-navy mb-1">
+                Your Name
+              </label>
+              <input
+                id="visitorName"
+                name="visitorName"
+                type="text"
+                required
+                placeholder="Enter your name"
+                class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-royal"
+              />
+            </div>
+
+            <div>
+              <label for="visitorContact" class="block text-sm font-semibold text-navy mb-1">
+                Your Phone or Email
+              </label>
+              <input
+                id="visitorContact"
+                name="visitorContact"
+                type="text"
+                required
+                placeholder="e.g. 077 123 4567 or name@example.com"
+                class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-royal"
+              />
+            </div>
+
+            <div>
+              <label for="visitorMessage" class="block text-sm font-semibold text-navy mb-1">
+                Message
+              </label>
+              <textarea
+                id="visitorMessage"
+                name="visitorMessage"
+                rows="4"
+                required
+                placeholder="Write your message for Lions Club of Attanagalla"
+                class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-royal"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="press-btn w-full py-3 px-5 rounded-xl bg-royal text-white font-bold text-sm sm:text-base hover:bg-navy cursor-pointer"
+            >
+              Send Message via WhatsApp
+            </button>
+
+            <!-- On-Screen Confirmation Message -->
+            <div
+              id="formConfirmationBox"
+              class="hidden rounded-xl bg-emerald-50 border border-emerald-300 p-4 text-sm text-emerald-950 space-y-2"
+              role="status"
+              aria-live="polite"
+            >
+              <p id="formConfirmationText" class="font-semibold"></p>
+              <a
+                id="whatsappDirectLink"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-block text-xs font-bold underline text-royal hover:text-navy"
+              >
+                Open WhatsApp Chat
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy text-white border-t-4 border-lionsgold">
+    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex items-center gap-3">
+        <!-- Footer Logo Container -->
+        <div class="w-10 h-10 rounded-full bg-white p-1 border-2 border-lionsgold flex items-center justify-center overflow-hidden shrink-0">
+          <img
+            data-logo-img
+            src="https://upload.wikimedia.org/wikipedia/en/2/26/Lions_Clubs_International_logo.svg"
+            alt="Lions Clubs International Emblem"
+            class="w-full h-full object-contain"
+          />
+          <svg data-logo-fallback class="hidden w-full h-full" aria-hidden="true">
+            <use href="#lions-emblem-symbol"></use>
+          </svg>
+        </div>
+        <div>
+          <p data-editable="footer-club-name" class="text-sm font-bold text-white">
+            Lions Club of Attanagalla
+          </p>
+          <p data-editable="footer-district" class="text-xs text-lionsgold">
+            District 306 D5 &bull; Sri Lanka
+          </p>
+        </div>
+      </div>
+
+      <p data-editable="footer-copy" class="text-xs text-blue-200">
+        Lions Clubs International &bull; We Serve &bull; Contact: 0772155801
+      </p>
+    </div>
+  </footer>
+
+  <!-- Lightweight Toast Notification -->
+  <div
+    id="toastBanner"
+    class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-xl bg-navy text-white border border-lionsgold px-4 py-3 text-xs sm:text-sm font-medium text-center"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const DEFAULT_LOGO_URL =
+        'https://upload.wikimedia.org/wikipedia/en/2/26/Lions_Clubs_International_logo.svg';
+      const RAW_CLUB_PHONE = '0772155801';
+      const STORAGE_TEXT_KEY = 'lions_attanagalla_edits_v1';
+      const STORAGE_LOGO_KEY = 'lions_attanagalla_logo_v1';
+      const SAVE_DEBOUNCE_MS = 280;
+
+      const toggleEditBtn = document.getElementById('toggleEditBtn');
+      const uploadLogoBtn = document.getElementById('uploadLogoBtn');
+      const resetLogoBtn = document.getElementById('resetLogoBtn');
+      const resetAllBtn = document.getElementById('resetAllBtn');
+      const exportHtmlBtn = document.getElementById('exportHtmlBtn');
+      const logoFileInput = document.getElementById('logoFileInput');
+      const editStatusDot = document.getElementById('editStatusDot');
+      const editStatusText = document.getElementById('editStatusText');
+      const toastBanner = document.getElementById('toastBanner');
+      const whatsappContactForm = document.getElementById('whatsappContactForm');
+      const formConfirmationBox = document.getElementById('formConfirmationBox');
+      const formConfirmationText = document.getElementById('formConfirmationText');
+      const whatsappDirectLink = document.getElementById('whatsappDirectLink');
+      const googleGuideDrawer = document.getElementById('googleGuideDrawer');
+      const openGoogleGuideBtn = document.getElementById('openGoogleGuideBtn');
+      const heroGoogleGuideBtn = document.getElementById('heroGoogleGuideBtn');
+      const closeGoogleGuideBtn = document.getElementById('closeGoogleGuideBtn');
+      const doneGoogleGuideBtn = document.getElementById('doneGoogleGuideBtn');
+
+      const editableElements = Array.from(document.querySelectorAll('[data-editable]'));
+      const logoImages = Array.from(document.querySelectorAll('[data-logo-img]'));
+      const logoFallbacks = Array.from(document.querySelectorAll('[data-logo-fallback]'));
+
+      // Cache original default markup once at startup
+      const defaultTextMap = {};
+      editableElements.forEach((el) => {
+        const key = el.getAttribute('data-editable');
+        if (key) {
+          defaultTextMap[key] = el.innerHTML;
+        }
+      });
+
+      let isEditing = false;
+      let isLogoFallbackActive = false;
+      let activeLogoSrc = DEFAULT_LOGO_URL;
+      let saveDebounceTimer = null;
+      let toastTimer = null;
+      let drawerHideTimer = null;
+
+      /**
+       * Show a non-blocking status toast without triggering layout reflows.
+       * @param {string} message
+       */
+      function showToast(message) {
+        if (!toastBanner) return;
+        toastBanner.textContent = message;
+        toastBanner.classList.remove('hidden');
+        if (toastTimer) {
+          clearTimeout(toastTimer);
+        }
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.add('hidden');
+        }, 2800);
+      }
+
+      /**
+       * Format Sri Lankan phone numbers into international WhatsApp digits (0772155801 -> 94772155801).
+       * @param {string} phone
+       * @returns {string}
+       */
+      function toSriLankaWhatsAppNumber(phone) {
+        const digits = String(phone || '').replace(/\D+/g, '');
+        if (!digits) return '94772155801';
+        if (digits.startsWith('94')) return digits;
+        if (digits.startsWith('0')) return '94' + digits.slice(1);
+        return '94' + digits;
+      }
+
+      /**
+       * Toggle between raster/SVG <img> emblem and inline #lions-emblem-symbol SVG fallback
+       * only when the display mode changes.
+       * @param {boolean} useFallback
+       */
+      function setLogoFallbackMode(useFallback) {
+        if (isLogoFallbackActive === useFallback) return;
+        isLogoFallbackActive = useFallback;
+
+        for (let i = 0; i < logoImages.length; i += 1) {
+          logoImages[i].classList.toggle('hidden', useFallback);
+        }
+        for (let j = 0; j < logoFallbacks.length; j += 1) {
+          logoFallbacks[j].classList.toggle('hidden', !useFallback);
+        }
+      }
+
+      /**
+       * Apply a logo source to all emblem slots with automatic SVG fallback on error.
+       * @param {string} src
+       * @param {boolean} persist
+       */
+      function applyLogoSrc(src, persist) {
+        const nextSrc = src && String(src).trim() ? String(src).trim() : DEFAULT_LOGO_URL;
+        activeLogoSrc = nextSrc;
+        setLogoFallbackMode(false);
+
+        let failed = false;
+        for (let i = 0; i < logoImages.length; i += 1) {
+          const img = logoImages[i];
+          img.onerror = function () {
+            failed = true;
+            setLogoFallbackMode(true);
+          };
+          img.src = nextSrc;
+          if (img.complete && img.naturalWidth === 0) {
+            failed = true;
+          }
+        }
+
+        if (failed) {
+          setLogoFallbackMode(true);
+        }
+
+        if (persist) {
+          try {
+            localStorage.setItem(STORAGE_LOGO_KEY, nextSrc);
+          } catch (err) {
+            // Ignore storage errors on restricted mobile browsers
+          }
+        }
+      }
+
+      /**
+       * Persist editable text fields to localStorage.
+       */
+      function saveEditsNow() {
+        if (saveDebounceTimer) {
+          clearTimeout(saveDebounceTimer);
+          saveDebounceTimer = null;
+        }
+        try {
+          const data = {};
+          for (let i = 0; i < editableElements.length; i += 1) {
+            const el = editableElements[i];
+            const key = el.getAttribute('data-editable');
+            if (key) {
+              data[key] = el.innerHTML;
+            }
+          }
+          localStorage.setItem(STORAGE_TEXT_KEY, JSON.stringify(data));
+        } catch (err) {
+          // Ignore storage quota or private browsing errors
+        }
+      }
+
+      /**
+       * Debounce keystroke/input saves so typing on mobile stays smooth and low-lag.
+       */
+      function scheduleSaveEdits() {
+        if (saveDebounceTimer) {
+          clearTimeout(saveDebounceTimer);
+        }
+        saveDebounceTimer = setTimeout(saveEditsNow, SAVE_DEBOUNCE_MS);
+      }
+
+      /**
+       * Load saved text edits and logo on startup.
+       */
+      function loadSavedState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_TEXT_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            for (let i = 0; i < editableElements.length; i += 1) {
+              const el = editableElements[i];
+              const key = el.getAttribute('data-editable');
+              if (key && Object.prototype.hasOwnProperty.call(parsed, key)) {
+                el.innerHTML = parsed[key];
+              }
+            }
+          }
+        } catch (err) {
+          // Ignore invalid JSON in storage
+        }
+
+        let savedLogo = null;
+        try {
+          savedLogo = localStorage.getItem(STORAGE_LOGO_KEY);
+        } catch (err) {
+          savedLogo = null;
+        }
+        applyLogoSrc(savedLogo || DEFAULT_LOGO_URL, false);
+      }
+
+      /**
+       * Enable or disable inline editing mode.
+       */
+      function toggleEditMode() {
+        isEditing = !isEditing;
+
+        document.body.classList.toggle('is-editing', isEditing);
+        for (let i = 0; i < editableElements.length; i += 1) {
+          editableElements[i].setAttribute('contenteditable', isEditing ? 'true' : 'false');
+        }
+
+        if (uploadLogoBtn) uploadLogoBtn.classList.toggle('hidden', !isEditing);
+        if (resetLogoBtn) resetLogoBtn.classList.toggle('hidden', !isEditing);
+
+        if (isEditing) {
+          if (toggleEditBtn) toggleEditBtn.textContent = 'Done Editing';
+          if (editStatusDot) {
+            editStatusDot.classList.remove('bg-slate-400');
+            editStatusDot.classList.add('bg-emerald-400');
+          }
+          if (editStatusText) {
+            editStatusText.textContent = 'Edit Mode Active — Tap highlighted text or upload logo';
+          }
+          showToast('Edit mode enabled.');
+        } else {
+          saveEditsNow();
+          if (toggleEditBtn) toggleEditBtn.textContent = 'Edit Page';
+          if (editStatusDot) {
+            editStatusDot.classList.remove('bg-emerald-400');
+            editStatusDot.classList.add('bg-slate-400');
+          }
+          if (editStatusText) {
+            editStatusText.textContent = 'Viewing Mode — Changes saved';
+          }
+          showToast('Changes saved.');
+        }
+      }
+
+      /**
+       * Reset all editable text and emblem back to defaults.
+       */
+      function resetAll() {
+        if (saveDebounceTimer) {
+          clearTimeout(saveDebounceTimer);
+          saveDebounceTimer = null;
+        }
+
+        for (let i = 0; i < editableElements.length; i += 1) {
+          const el = editableElements[i];
+          const key = el.getAttribute('data-editable');
+          if (key && Object.prototype.hasOwnProperty.call(defaultTextMap, key)) {
+            el.innerHTML = defaultTextMap[key];
+          }
+        }
+
+        try {
+          localStorage.removeItem(STORAGE_TEXT_KEY);
+          localStorage.removeItem(STORAGE_LOGO_KEY);
+        } catch (err) {
+          // Ignore storage errors
+        }
+
+        applyLogoSrc(DEFAULT_LOGO_URL, false);
+        showToast('Restored default club content.');
+      }
+
+      /**
+       * Export the current page as lions-club-attanagalla.html.
+       */
+      function exportHtml() {
+        try {
+          saveEditsNow();
+
+          const clone = document.documentElement.cloneNode(true);
+          const cloneBody = clone.querySelector('body');
+          if (cloneBody) {
+            cloneBody.classList.remove('is-editing');
+          }
+
+          const editables = clone.querySelectorAll('[contenteditable]');
+          for (let i = 0; i < editables.length; i += 1) {
+            editables[i].removeAttribute('contenteditable');
+          }
+
+          const drawer = clone.querySelector('#googleGuideDrawer');
+          if (drawer) {
+            drawer.classList.remove('is-open');
+            drawer.classList.add('hidden');
+          }
+
+          const imgs = clone.querySelectorAll('[data-logo-img]');
+          for (let j = 0; j < imgs.length; j += 1) {
+            imgs[j].setAttribute('src', activeLogoSrc);
+          }
+
+          const htmlString = '<!DOCTYPE html>\n' + clone.outerHTML;
+          const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'lions-club-attanagalla.html';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+
+          setTimeout(() => {
+            URL.revokeObjectURL(url);
+          }, 1200);
+
+          showToast('Exported lions-club-attanagalla.html');
+        } catch (err) {
+          showToast('Could not export file in this browser view.');
+        }
+      }
+
+      /**
+       * Open or close the "How to Put on Google" slide-over drawer using transform/opacity.
+       * @param {boolean} open
+       */
+      function setGoogleGuideOpen(open) {
+        if (!googleGuideDrawer) return;
+        if (drawerHideTimer) {
+          clearTimeout(drawerHideTimer);
+          drawerHideTimer = null;
+        }
+
+        if (open) {
+          googleGuideDrawer.classList.remove('hidden');
+          requestAnimationFrame(() => {
+            googleGuideDrawer.classList.add('is-open');
+          });
+        } else {
+          googleGuideDrawer.classList.remove('is-open');
+          drawerHideTimer = setTimeout(() => {
+            googleGuideDrawer.classList.add('hidden');
+          }, 200);
+        }
+      }
+
+      /**
+       * Handle WhatsApp contact form submission to 94772155801 with on-screen confirmation.
+       * @param {Event} event
+       */
+      function handleWhatsAppSubmit(event) {
+        event.preventDefault();
+
+        const nameEl = document.getElementById('visitorName');
+        const contactEl = document.getElementById('visitorContact');
+        const messageEl = document.getElementById('visitorMessage');
+
+        const nameVal = nameEl ? nameEl.value.trim() : '';
+        const contactVal = contactEl ? contactEl.value.trim() : '';
+        const messageVal = messageEl ? messageEl.value.trim() : '';
+
+        if (!nameVal || !contactVal || !messageVal) {
+          showToast('Please enter your name, contact info, and message.');
+          return;
+        }
+
+        const waPhone = toSriLankaWhatsAppNumber(RAW_CLUB_PHONE);
+        const bodyText = [
+          'Hello Lions Club of Attanagalla (District 306 D5),',
+          '',
+          'Name: ' + nameVal,
+          'Contact: ' + contactVal,
+          'Message: ' + messageVal,
+        ].join('\n');
+
+        const waUrl = 'https://wa.me/' + waPhone + '?text=' + encodeURIComponent(bodyText);
+
+        if (formConfirmationBox && formConfirmationText && whatsappDirectLink) {
+          formConfirmationText.textContent =
+            'Ready to send via WhatsApp to +' +
+            waPhone +
+            '. Opening WhatsApp with your message pre-filled.';
+          whatsappDirectLink.href = waUrl;
+          formConfirmationBox.classList.remove('hidden');
+        }
+
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      }
+
+      // Minimal, focused event bindings
+      if (toggleEditBtn) toggleEditBtn.addEventListener('click', toggleEditMode);
+      if (resetAllBtn) resetAllBtn.addEventListener('click', resetAll);
+      if (exportHtmlBtn) exportHtmlBtn.addEventListener('click', exportHtml);
+
+      if (uploadLogoBtn && logoFileInput) {
+        uploadLogoBtn.addEventListener('click', () => logoFileInput.click());
+        logoFileInput.addEventListener('change', (event) => {
+          const file = event.target.files && event.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (loadEvt) => {
+            const result = loadEvt.target && loadEvt.target.result;
+            if (typeof result === 'string') {
+              applyLogoSrc(result, true);
+              showToast('Custom logo applied.');
+            }
+          };
+          reader.readAsDataURL(file);
+          logoFileInput.value = '';
+        });
+      }
+
+      if (resetLogoBtn) {
+        resetLogoBtn.addEventListener('click', () => {
+          try {
+            localStorage.removeItem(STORAGE_LOGO_KEY);
+          } catch (err) {
+            // Ignore storage errors
+          }
+          applyLogoSrc(DEFAULT_LOGO_URL, false);
+          showToast('Default emblem restored.');
+        });
+      }
+
+      // Single delegated input listener on document body for debounced edit saving
+      document.body.addEventListener('input', (event) => {
+        if (isEditing && event.target && event.target.hasAttribute('data-editable')) {
+          scheduleSaveEdits();
+        }
+      });
+
+      if (whatsappContactForm) {
+        whatsappContactForm.addEventListener('submit', handleWhatsAppSubmit);
+      }
+
+      if (openGoogleGuideBtn) {
+        openGoogleGuideBtn.addEventListener('click', () => setGoogleGuideOpen(true));
+      }
+      if (heroGoogleGuideBtn) {
+        heroGoogleGuideBtn.addEventListener('click', () => setGoogleGuideOpen(true));
+      }
+      if (closeGoogleGuideBtn) {
+        closeGoogleGuideBtn.addEventListener('click', () => setGoogleGuideOpen(false));
+      }
+      if (doneGoogleGuideBtn) {
+        doneGoogleGuideBtn.addEventListener('click', () => setGoogleGuideOpen(false));
+      }
+      if (googleGuideDrawer) {
+        googleGuideDrawer.addEventListener('click', (event) => {
+          if (event.target === googleGuideDrawer) {
+            setGoogleGuideOpen(false);
+          }
+        });
+      }
+
+      // Initial load
+      loadSavedState();
+    })();
+  </script>
+</body>
+</html>
